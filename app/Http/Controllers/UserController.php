@@ -32,20 +32,32 @@ class UserController extends Controller
 
 
 
-   public function login(Request $request){
-     $request->validate([
-        'phone' => ['required','string','regex:/^(09)\d{8}$/'],
-        'password' => 'required|string',
+  public function login(Request $request)
+{
+    $request->validate([
+        'phone'    => ['required', 'string', 'regex:/^09\d{8}$/'],
+        'password' => ['required', 'string'],
     ]);
-    if(!Auth::attempt($request->only('phone','password'))){
-        return response()->json(['message'=>'Invalid login credentials'],401);
+
+    $user = User::where('phone', $request->phone)->first();
+
+    if (!$user || !Hash::check($request->password, $user->password)) {
+        return response()->json(['message' => 'Invalid login credentials'], 401);
     }
-    $user=User::where('phone',$request->phone)->firstOrFail();
-    $token=$user->createToken('auth_token')->plainTextToken;
 
-    return response()->json(['message'=>'Login successful','user'=>$user,'token'=>$token],200);
 
-   }
+    if (!$user->email_verified_at) {
+        return response()->json(['message' => 'يرجى تأكيد الحساب أولاً'], 403);
+    }
+
+    $token = $user->createToken('auth_token')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Login successful',
+        'user'    => $user,
+        'token'   => $token,
+    ], 200);
+}
 
 
 
