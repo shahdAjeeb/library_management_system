@@ -26,6 +26,8 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'otp',
+        'otp_expires_at'
     ];
 
 
@@ -37,6 +39,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'otp'
     ];
 
     /**

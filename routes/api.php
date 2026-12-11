@@ -3,12 +3,34 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\BookController;
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+
 Route::post('/register',[UserController::class,'register']);
 Route::post('/login',[UserController::class,'login']);
 Route::post('/logout',[UserController::class,'logout'])->middleware('auth:sanctum');
+Route::post('/verify-otp',[UserController::class,'verifyOtp']);
 
 
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    Route::post('/categories', [CategoryController::class, 'store']);
+    Route::post('/books', [BookController::class, 'store']);
+});
 
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/{categoryId}/books', [BookController::class, 'getByCategory']);
+    Route::get('/books', [BookController::class, 'index']);
+
+    Route::get('/categories/search', [CategoryController::class, 'search']);
+    Route::get('/books/search', [BookController::class, 'search']);
+
+    Route::get('/books/{id}', [BookController::class, 'show']);
+
+});
