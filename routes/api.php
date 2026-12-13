@@ -28,6 +28,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
     Route::patch('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus']);
+
+    Route::patch('/orders/{order}/books/{book}/return', [OrderController::class, 'returnBook']);
+
 });
 
 Route::middleware('auth:sanctum')->group(function () {

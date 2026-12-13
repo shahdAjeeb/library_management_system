@@ -141,6 +141,40 @@ class OrderController extends Controller
 
         return response()->json(['message' => 'تم تحديث حالة الدفع', 'order' => $order], 200);
     }
+
+    // تسجيل إرجاع كتاب من طلبية (صاحب المكتبة)
+    public function returnBook(Order $order, Book $book)
+    {
+        if ($order->status !== 'received') {
+            return response()->json([
+                'message' => 'لا يمكن إرجاع كتاب من طلبية لم يتم استلامها بعد',
+            ], 422);
+        }
+
+        $pivot = $order->books()->where('book_id', $book->id)->first()?->pivot;
+
+        if (!$pivot) {
+            return response()->json(['message' => 'الكتاب غير موجود ضمن هذه الطلبية'], 404);
+        }
+
+        if ($pivot->returned_at !== null) {
+            return response()->json(['message' => 'تم إرجاع هذا الكتاب مسبقاً'], 422);
+        }
+
+        DB::transaction(function () use ($order, $book, $pivot) {
+            $fresh = Book::lockForUpdate()->find($book->id);
+            $fresh->increment('freeQuantity', $pivot->quantity);
+
+            $order->books()->updateExistingPivot($book->id, [
+                'returned_at' => now(),
+            ]);
+        });
+
+        return response()->json([
+            'message' => 'تم تسجيل إرجاع الكتاب وتحديث الكمية بنجاح',
+        ], 200);
+    }
+
 }
 // ملاحظات لتتجنبوا الأخطاء
 // رقم البطاقة ابعتوه كنص ("4111...") مو رقم، حتى ما يضيع أي صفر بالبداية.
