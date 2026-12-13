@@ -9,39 +9,35 @@ use App\Models\Category;
 class BookController extends Controller
 {
 
-    public function index()
+public function index(Request $request)
 {
-    $books = Book::with('category')
-                 ->whereColumn('freeQuantity', '>', 'reservedQuantity')//  جلب الكتب المتوفرة فقط (freeQuantity > reservedQuantity)
-                 ->latest()
-            //   ->take(10)
-                 ->get();
+    $query = Book::with('category')->latest();
 
-    return response()->json([
-        'books' => $books
-    ], 200);
+    // المستخدم العادي بيشوف المتوفر فقط، والمالك بيشوف الكل
+    if ($request->user()->role !== 'admin') {
+        $query->whereColumn('freeQuantity', '>', 'reservedQuantity');
+    }
+
+    return response()->json(['books' => $query->get()], 200);
 }
 
-
-    public function getByCategory($categoryId)
+public function getByCategory(Request $request, $categoryId)
 {
-    // التأكد إنو التصنيف موجود
     $category = Category::find($categoryId);
 
     if (!$category) {
-        return response()->json([
-            'message' => 'التصنيف غير موجود'
-        ], 404);
+        return response()->json(['message' => 'التصنيف غير موجود'], 404);
     }
 
-    // جلب الكتب المتوفرة فقط (freeQuantity > 0) التابعة لهذا التصنيف
-    $books = Book::where('category_id', $categoryId)
-                ->whereColumn('freeQuantity', '>', 'reservedQuantity')
-                 ->get();
+    $query = Book::where('category_id', $categoryId);
+
+    if ($request->user()->role !== 'admin') {
+        $query->whereColumn('freeQuantity', '>', 'reservedQuantity');
+    }
 
     return response()->json([
         'category' => $category->name,
-        'books'    => $books
+        'books'    => $query->get(),
     ], 200);
 }
 
@@ -65,28 +61,25 @@ class BookController extends Controller
         ], 201);
     }
 
-
-   public function search(Request $request)
+public function search(Request $request)
 {
-    $request->validate([
-        'name' => 'required|string',
-    ]);
+    $request->validate(['name' => 'required|string']);
 
     $search = $request->input('name');
 
-    $books = Book::with('category')
-        ->where('name', 'LIKE', '%' . $search . '%')
-        ->orWhere('author', 'LIKE', '%' . $search . '%')
-        ->orWhereHas('category', function ($q) use ($search) {
-            $q->where('name', 'LIKE', '%' . $search . '%');
-        })
-        ->get();
+    $query = Book::with('category')
+        ->where(function ($q) use ($search) {
+            $q->where('name', 'LIKE', "%$search%")
+              ->orWhere('author', 'LIKE', "%$search%")
+              ->orWhereHas('category', fn ($c) => $c->where('name', 'LIKE', "%$search%"));
+        });
 
-    return response()->json([
-        'books' => $books
-    ], 200);
+    if ($request->user()->role !== 'admin') {
+        $query->whereColumn('freeQuantity', '>', 'reservedQuantity');
+    }
+
+    return response()->json(['books' => $query->get()], 200);
 }
-
 // الطلب الاساسي الثاني
 public function show($id)
 {
@@ -101,6 +94,29 @@ public function show($id)
     return response()->json([
         'book' => $book
     ], 200);
+}
+// BookController
+public function update(Request $request, Book $book)
+{
+    $validated = $request->validate([
+        'name'         => 'sometimes|string|max:255',
+        'author'       => 'sometimes|string|max:255',
+        'freeQuantity' => 'sometimes|integer|min:0',
+        'price'        => 'sometimes|numeric|min:0',
+        'description'  => 'sometimes|string',
+        'category_id'  => 'sometimes|exists:categories,id',
+    ]);
+
+    // ما بيصير تنزلي الكمية تحت المحجوز
+    if (isset($validated['freeQuantity']) && $validated['freeQuantity'] < $book->reservedQuantity) {
+        return response()->json([
+            'message' => "لا يمكن تقليل الكمية تحت المحجوز ({$book->reservedQuantity})",
+        ], 422);
+    }
+
+    $book->update($validated);
+
+    return response()->json(['message' => 'تم تعديل الكتاب', 'book' => $book->load('category')], 200);
 }
 
 }

@@ -38,39 +38,39 @@ class OrderController extends Controller
                 return response()->json(['message' => 'البطاقة منتهية الصلاحية'], 422);
             }
         }
-$order = DB::transaction(function () use ($request) {
-    // ترتيب حسب book_id حتى ما يصير deadlock
-    $items = collect($request->books)->sortBy('book_id');
+        $order = DB::transaction(function () use ($request) {
+            // ترتيب حسب book_id حتى ما يصير deadlock
+            $items = collect($request->books)->sortBy('book_id');
 
-    foreach ($items as $item) {
-        $qty  = $item['quantity'] ?? 1;
-        $book = Book::lockForUpdate()->find($item['book_id']);
+            foreach ($items as $item) {
+                $qty  = $item['quantity'] ?? 1;
+                $book = Book::lockForUpdate()->find($item['book_id']);
 
-        if ($book->freeQuantity - $book->reservedQuantity < $qty) {
-            throw ValidationException::withMessages([
-                'books' => "الكمية المطلوبة من '{$book->name}' غير متوفرة (المتاح: " . ($book->freeQuantity - $book->reservedQuantity) . ")",
+                if ($book->freeQuantity - $book->reservedQuantity < $qty) {
+                    throw ValidationException::withMessages([
+                        'books' => "الكمية المطلوبة من '{$book->name}' غير متوفرة (المتاح: " . ($book->freeQuantity - $book->reservedQuantity) . ")",
+                    ]);
+                }
+
+                $book->increment('reservedQuantity', $qty);
+            }
+
+            $order = Order::create([
+                'user_id'        => $request->user()->id,
+                'address'        => $request->address,
+                'payment_method' => $request->payment_method,
+                'payment_status' => $request->payment_method === 'card' ? 'paid' : 'unpaid',
             ]);
-        }
 
-        $book->increment('reservedQuantity', $qty);
-    }
+            foreach ($items as $item) {
+                $order->books()->attach($item['book_id'], [
+                    'quantity'    => $item['quantity'] ?? 1,
+                    'return_date' => $item['return_date'],
+                ]);
+            }
 
-    $order = Order::create([
-        'user_id'        => $request->user()->id,
-        'address'        => $request->address,
-        'payment_method' => $request->payment_method,
-        'payment_status' => $request->payment_method === 'card' ? 'paid' : 'unpaid',
-    ]);
-
-    foreach ($items as $item) {
-        $order->books()->attach($item['book_id'], [
-            'quantity'    => $item['quantity'] ?? 1,
-            'return_date' => $item['return_date'],
-        ]);
-    }
-
-    return $order;
-});
+            return $order;
+        });
 
         return response()->json([
             'message' => 'تم إنشاء الطلب بنجاح',
@@ -102,26 +102,26 @@ $order = DB::transaction(function () use ($request) {
         ]);
 
         // منع الرجوع للخلف أو تكرار نفس الحالة
-       $flow = ['preparing' => 1, 'sent' => 2, 'received' => 3];
+        $flow = ['preparing' => 1, 'sent' => 2, 'received' => 3];
 
-if ($flow[$request->status] !== $flow[$order->status] + 1) {
-    return response()->json([
-        'message' => 'الانتقال غير مسموح، الحالة التالية المسموحة فقط',
-    ], 422);
-}
-       
+        if ($flow[$request->status] !== $flow[$order->status] + 1) {
+            return response()->json([
+                'message' => 'الانتقال غير مسموح، الحالة التالية المسموحة فقط',
+            ], 422);
+        }
+
 
         DB::transaction(function () use ($request, $order) {
             // الخصم مرة وحدة: عند الانتقال لـ "sent"
-          if ($request->status === 'sent') {
-          foreach ($order->books as $book) {
-           $quantity = $book->pivot->quantity;
-            $fresh    = Book::lockForUpdate()->find($book->id);
+            if ($request->status === 'sent') {
+                foreach ($order->books as $book) {
+                    $quantity = $book->pivot->quantity;
+                    $fresh    = Book::lockForUpdate()->find($book->id);
 
-           $fresh->decrement('freeQuantity', $quantity);
-           $fresh->decrement('reservedQuantity', $quantity);
-    }
-}
+                    $fresh->decrement('freeQuantity', $quantity);
+                    $fresh->decrement('reservedQuantity', $quantity);
+                }
+            }
 
             $order->update(['status' => $request->status]);
         });
@@ -141,8 +141,6 @@ if ($flow[$request->status] !== $flow[$order->status] + 1) {
 
         return response()->json(['message' => 'تم تحديث حالة الدفع', 'order' => $order], 200);
     }
-
- 
 }
 // ملاحظات لتتجنبوا الأخطاء
 // رقم البطاقة ابعتوه كنص ("4111...") مو رقم، حتى ما يضيع أي صفر بالبداية.

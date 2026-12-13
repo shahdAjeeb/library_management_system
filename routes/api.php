@@ -23,6 +23,7 @@ Route::post('/verify-otp',[UserController::class,'verifyOtp']);
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/categories', [CategoryController::class, 'store']);
     Route::post('/books', [BookController::class, 'store']);
+     Route::put('/books/{book}', [BookController::class, 'update']);
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
@@ -41,7 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
       Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/my-orders', [OrderController::class, 'myOrders']);
-    
+
 });
 
 
