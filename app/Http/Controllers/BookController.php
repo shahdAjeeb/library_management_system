@@ -12,7 +12,7 @@ class BookController extends Controller
     public function index()
 {
     $books = Book::with('category')
-                 ->where('freeQuantity', '>', 0)
+                 ->whereColumn('freeQuantity', '>', 'reservedQuantity')//  جلب الكتب المتوفرة فقط (freeQuantity > reservedQuantity)
                  ->latest()
             //   ->take(10)
                  ->get();
@@ -36,7 +36,7 @@ class BookController extends Controller
 
     // جلب الكتب المتوفرة فقط (freeQuantity > 0) التابعة لهذا التصنيف
     $books = Book::where('category_id', $categoryId)
-                 ->where('freeQuantity', '>', 0)
+                ->whereColumn('freeQuantity', '>', 'reservedQuantity')
                  ->get();
 
     return response()->json([

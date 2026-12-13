@@ -10,6 +10,7 @@ class Order extends Model
         'user_id',
         'address',
         'payment_status',
+        'payment_method',
         'status',
     ];
 
@@ -21,7 +22,7 @@ class Order extends Model
     public function books()
     {
         return $this->belongsToMany(Book::class, 'book_order')
-            ->withPivot('return_date', 'returned_at')
+            ->withPivot('quantity','return_date', 'returned_at')
             ->withTimestamps();
     }
 }

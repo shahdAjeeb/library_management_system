@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('author');
             $table->string('name');
+            $table->unsignedInteger('reservedQuantity')->default(0);
             $table->unsignedInteger('freeQuantity');
             $table->decimal('price', 10, 2);
             $table->text('description');

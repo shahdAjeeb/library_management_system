@@ -6,6 +6,8 @@ use App\Http\Controllers\UserController;
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -21,6 +23,10 @@ Route::post('/verify-otp',[UserController::class,'verifyOtp']);
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/categories', [CategoryController::class, 'store']);
     Route::post('/books', [BookController::class, 'store']);
+
+    Route::get('/orders', [OrderController::class, 'index']);
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
+    Route::patch('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -33,4 +39,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/books/{id}', [BookController::class, 'show']);
 
+      Route::post('/orders', [OrderController::class, 'store']);
+    Route::get('/my-orders', [OrderController::class, 'myOrders']);
+    
 });
+
+
+

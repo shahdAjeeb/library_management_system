@@ -23,7 +23,15 @@ class Book extends Model
     public function orders()
     {
         return $this->belongsToMany(Order::class, 'book_order')
-            ->withPivot('return_date', 'returned_at')
+            ->withPivot('quantity', 'return_date', 'returned_at')
             ->withTimestamps();
     }
+
+
+    protected $appends = ['available_quantity'];
+
+   public function getAvailableQuantityAttribute()
+   {
+        return $this->freeQuantity - $this->reservedQuantity;
+   }
 }

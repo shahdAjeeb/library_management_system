@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user-id')->constrained('users')->cascadeOnDelete();
-            $table->string('address');
-           $table->enum('status', ['preparing', 'sent', 'received'])->default('preparing');
-           $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
-
-            $table->timestamps();
-        });
+    $table->id();
+    $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+    $table->string('address');
+    $table->enum('payment_method', ['cash', 'card']);
+    $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
+    $table->enum('status', ['preparing', 'sent', 'received'])->default('preparing');
+    $table->timestamps();
+});
     }
 
     /**

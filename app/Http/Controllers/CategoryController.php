@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 class CategoryController extends Controller
 {
 
+
+
     public function index()
     {
         $categories = Category::all();
@@ -16,6 +18,8 @@ class CategoryController extends Controller
              'categories' => $categories
         ], 200);
     }
+
+
 
     public function store(Request $request)
     {
@@ -30,6 +34,8 @@ class CategoryController extends Controller
             'category' => $category
         ], 201);
     }
+
+
 
     public function search(Request $request)
         {
