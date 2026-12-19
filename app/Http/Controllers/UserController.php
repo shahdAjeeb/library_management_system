@@ -104,4 +104,58 @@ public function verifyOtp(Request $request)
 
 
    }
+
+   public function forgotPassword(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+    ]);
+
+    $user = User::where('email', $request->email)->first();
+
+    // نفس الرد دايماً حتى ما حدا يعرف إذا الإيميل مسجل
+    if ($user) {
+        $otp = random_int(100000, 999999);
+
+        $user->otp = $otp;
+        $user->otp_expires_at = now()->addMinutes(10);
+        $user->save();
+
+        Mail::to($user->email)->send(new OtpMail($otp));
+    }
+
+    return response()->json([
+        'message' => 'إذا كان الإيميل مسجلاً، تم إرسال كود التحقق إليه',
+    ], 200);
+}
+
+public function resetPassword(Request $request)
+{
+    $request->validate([
+        'email'    => 'required|email',
+        'otp'      => 'required|string',
+        'password' => 'required|string|min:8|confirmed',
+    ]);
+
+    $user = User::where('email', $request->email)->first();
+
+ if (
+    !$user ||
+    !$user->otp ||
+    now()->greaterThan($user->otp_expires_at) ||
+    (string) $user->otp !== (string) $request->otp
+) {
+    return response()->json(['message' => 'كود التحقق غير صحيح أو منتهي الصلاحية'], 400);
+}
+
+    $user->password = $request->password; // الـ cast 'hashed' بيشفرها تلقائياً
+    $user->otp = null;
+    $user->otp_expires_at = null;
+    $user->save();
+
+    // إلغاء كل التوكنات القديمة
+    $user->tokens()->delete();
+
+    return response()->json(['message' => 'تم تغيير كلمة المرور بنجاح'], 200);
+}
 }

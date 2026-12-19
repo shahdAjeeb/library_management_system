@@ -50,4 +50,15 @@ class CategoryController extends Controller
       ], 200);
 
     }
+
+public function destroy(Category $category)
+{
+    if ($category->books()->exists()) {
+        return response()->json(['message' => 'لا يمكن حذف تصنيف يحتوي على كتب'], 409);
+    }
+
+    $category->delete();
+
+    return response()->json(['message' => 'تم حذف التصنيف'], 200);
+}
 }
