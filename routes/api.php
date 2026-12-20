@@ -18,6 +18,8 @@ Route::post('/register',[UserController::class,'register']);
 Route::post('/login',[UserController::class,'login']);
 Route::post('/logout',[UserController::class,'logout'])->middleware('auth:sanctum');
 Route::post('/verify-otp',[UserController::class,'verifyOtp']);
+Route::post('/forgot-password', [UserController::class, 'forgotPassword'])->middleware('throttle:5,1');
+Route::post('/reset-password',  [UserController::class, 'resetPassword'])->middleware('throttle:5,1');
 
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
@@ -30,6 +32,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::patch('/orders/{order}/payment-status', [OrderController::class, 'updatePaymentStatus']);
 
     Route::patch('/orders/{order}/books/{book}/return', [OrderController::class, 'returnBook']);
+    Route::delete('/books/{book}', [BookController::class, 'destroy']);
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
 
 });
 

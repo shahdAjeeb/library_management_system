@@ -147,5 +147,16 @@ public function update(Request $request, Book $book)
 
     return response()->json(['message' => 'تم تعديل الكتاب', 'book' => $book->load('category')], 200);
 }
+// BookController
+public function destroy(Book $book)
+{
+    if ($book->orders()->exists()) {
+        return response()->json(['message' => 'لا يمكن حذف كتاب موجود ضمن طلبات'], 409);
+    }
+
+    $book->delete();
+
+    return response()->json(['message' => 'تم حذف الكتاب'], 200);
+}
 
 }
