@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('price', 10, 2);
             $table->text('description');
             $table->foreignId('category_id')->constrained('categories')->restrictOnDelete();
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

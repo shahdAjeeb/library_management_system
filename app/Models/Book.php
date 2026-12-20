@@ -13,8 +13,8 @@ class Book extends Model
         'price',
         'description',
         'category_id',
+        'image'
     ];
-
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -28,10 +28,16 @@ class Book extends Model
     }
 
 
-    protected $appends = ['available_quantity'];
+    protected $appends = ['available_quantity','image_url'];
 
    public function getAvailableQuantityAttribute()
    {
         return $this->freeQuantity - $this->reservedQuantity;
    }
+
+   public function getImageUrlAttribute()
+   {
+    return $this->image?asset('storage/'. $this->image):null;
+   }
+
 }

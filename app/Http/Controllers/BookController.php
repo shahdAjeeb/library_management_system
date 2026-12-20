@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -44,21 +45,41 @@ public function getByCategory(Request $request, $categoryId)
 
     public function store(Request $request)
     {
+        // $validated = $request->validate([
+        //     'name'         => 'required|string|max:255',
+        //     'author'       => 'required|string|max:255',
+        //     'freeQuantity' => 'required|integer|min:0',
+        //     'price'        => 'required|numeric|min:0',
+        //     'description'  => 'required|string',
+        //     'category_id'  => 'required|exists:categories,id',
+        // ]);
+
+        // $book = Book::create($validated);
+
+        // return response()->json([
+        //     'message' => 'تمت إضافة الكتاب بنجاح',
+        //     'book'    => $book->load('category')
+        // ], 201);
+
         $validated = $request->validate([
-            'name'         => 'required|string|max:255',
-            'author'       => 'required|string|max:255',
-            'freeQuantity' => 'required|integer|min:0',
-            'price'        => 'required|numeric|min:0',
-            'description'  => 'required|string',
-            'category_id'  => 'required|exists:categories,id',
-        ]);
+        'name'         => 'required|string|max:255',
+        'author'       => 'required|string|max:255',
+        'freeQuantity' => 'required|integer|min:0',
+        'price'        => 'required|numeric|min:0',
+        'description'  => 'required|string',
+        'category_id'  => 'required|exists:categories,id',
+        'image'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+    ]);
 
-        $book = Book::create($validated);
+    if ($request->hasFile('image')) {
+        $validated['image'] = $request->file('image')->store('books', 'public');
+    }
 
-        return response()->json([
-            'message' => 'تمت إضافة الكتاب بنجاح',
-            'book'    => $book->load('category')
-        ], 201);
+    $book = Book::create($validated);
+    return response()->json([
+                'message' => 'تمت إضافة الكتاب بنجاح',
+                'book'    => $book,
+            ], 201);
     }
 
 public function search(Request $request)
@@ -105,6 +126,7 @@ public function update(Request $request, Book $book)
         'price'        => 'sometimes|numeric|min:0',
         'description'  => 'sometimes|string',
         'category_id'  => 'sometimes|exists:categories,id',
+        'image'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
     ]);
 
     // ما بيصير تنزلي الكمية تحت المحجوز
@@ -112,6 +134,13 @@ public function update(Request $request, Book $book)
         return response()->json([
             'message' => "لا يمكن تقليل الكمية تحت المحجوز ({$book->reservedQuantity})",
         ], 422);
+    }
+
+    if ($request->hasFile('image')) {
+    if ($book->image) {
+        Storage::disk('public')->delete($book->image);
+    }
+    $validated['image'] = $request->file('image')->store('books', 'public');
     }
 
     $book->update($validated);

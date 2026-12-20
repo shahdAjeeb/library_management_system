@@ -20,9 +20,9 @@ class BookSeeder extends Seeder
         $philosophy = Category::firstOrCreate(['name' => 'فلسفة']);
         $psychology = Category::firstOrCreate(['name' => 'علم نفس']);
 
-       
+
         $books = [
-           
+
             [
                 'name'         => 'رسائل إلى ميلينا',
                 'author'       => 'فرانز كافكا',
@@ -30,6 +30,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.00,
                 'description'  => 'مجموعة رسائل أدبية وعاطفية كتبها كافكا إلى ميلينا يسينسكا',
                 'category_id'  => $stories->id,
+                'image'        => 'books/1.png',
             ],
             [
                 'name'         => 'القلعة',
@@ -38,6 +39,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.00,
                 'description'  => 'رواية وجودية عن صراع الإنسان مع البيروقراطية والسلطة الغامضة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/2.png',
             ],
             [
                 'name'         => 'روميو وجولييت',
@@ -46,6 +48,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.00,
                 'description'  => 'مسرحية تراجيدية شهيرة عن قصة حب مأساوية',
                 'category_id'  => $drama->id,
+                'image'        => 'books/3.png',
             ],
             [
                 'name'         => 'شعب يوليو',
@@ -54,6 +57,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.50,
                 'description'  => 'رواية تتناول الصراع العرقي والتحولات الاجتماعية في جنوب أفريقيا',
                 'category_id'  => $novels->id,
+                'image'        => 'books/4.png',
             ],
             [
                 'name'         => 'شيفرة دافينشي',
@@ -62,6 +66,7 @@ class BookSeeder extends Seeder
                 'price'        => 19.00,
                 'description'  => 'رواية تشويق وغموض حول ألغاز تاريخية ورموز فنية',
                 'category_id'  => $mystery->id,
+                'image'        => 'books/5.png',
             ],
             [
                 'name'         => 'صحراء الحب',
@@ -70,6 +75,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.00,
                 'description'  => 'رواية نفسية تتناول العلاقات العائلية والحب غير المتبادل',
                 'category_id'  => $novels->id,
+                'image'        => 'books/6.png',
             ],
             [
                 'name'         => 'ضجة فارغة',
@@ -78,6 +84,7 @@ class BookSeeder extends Seeder
                 'price'        => 11.50,
                 'description'  => 'مسرحية كوميدية حول سوء الفهم والمكائد العاطفية',
                 'category_id'  => $drama->id,
+                'image'        => 'books/7.png',
             ],
             [
                 'name'         => 'عزاءات الفلسفة',
@@ -86,6 +93,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.50,
                 'description'  => 'كتاب يربط أفكار كبار الفلاسفة بمشاكل الحياة اليومية',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/8.png',
             ],
             [
                 'name'         => 'عشاء القتلة',
@@ -94,10 +102,11 @@ class BookSeeder extends Seeder
                 'price'        => 14.50,
                 'description'  => 'رواية بوليسية مليئة بالغموض والتحقيق في جريمة غامضة',
                 'category_id'  => $mystery->id,
+                'image'        => 'books/9.png',
 
 
 
-            ],             
+            ],
             [
                 'name'         => 'على مرتفعات اليأس',
                 'author'       => 'إميل سيوران',
@@ -105,6 +114,7 @@ class BookSeeder extends Seeder
                 'price'        => 15.00,
                 'description'  => 'تأملات فلسفية عميقة حول الوجود والأرق والمعاناة',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/10.png',
             ],
             [
                 'name'         => 'عودة الإنسان',
@@ -113,6 +123,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.00,
                 'description'  => 'عمل أدبي نفسي يستكشف أعماق النفس البشرية',
                 'category_id'  => $novels->id,
+                'image'        => 'books/11.png',
             ],
             [
                 'name'         => 'غسق الأفكار',
@@ -121,6 +132,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.50,
                 'description'  => 'شذرات فلسفية نقدية حول الحياة والفكر الإنساني',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/12.png',
             ],
             [
                 'name'         => 'فينوس وأدونيس',
@@ -129,6 +141,7 @@ class BookSeeder extends Seeder
                 'price'        => 11.00,
                 'description'  => 'قصيدة درامية كلاسيكية مستوحاة من الأساطير القديمة',
                 'category_id'  => $drama->id,
+                'image'        => 'books/13.png',
             ],
             [
                 'name'         => 'كتاب المنطق',
@@ -137,6 +150,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.00,
                 'description'  => 'عمل فلسفي تأسيسي في قواعد التفكير والمنطق الصوري',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/14.png',
             ],
             [
                 'name'         => 'كيف تصنع مريضاً نفسياً',
@@ -145,6 +159,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.00,
                 'description'  => 'كتاب يناقش العوامل التربوية والاجتماعية المؤثرة على الصحة النفسية',
                 'category_id'  => $psychology->id,
+                'image'        => 'books/15.png',
             ],
             [
                 'name'         => 'كيف تقع في الحب',
@@ -153,6 +168,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.50,
                 'description'  => 'رواية رومانسية إنسانية حول الأمل والفرص الثانية في الحياة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/16.png',
             ],
             [
                 'name'         => 'لأني أحبك',
@@ -161,6 +177,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.00,
                 'description'  => 'رواية مشوقة تمزج بين الغموض والمشاعر الإنسانية',
                 'category_id'  => $novels->id,
+                'image'        => 'books/17.png',
             ],
             [
                 'name'         => 'ما بعد الطبيعة',
@@ -169,6 +186,7 @@ class BookSeeder extends Seeder
                 'price'        => 19.50,
                 'description'  => 'أحد أهم الكتب الفلسفية في الميتافيزيقا والوجود',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/18.png',
             ],
             [
                 'name'         => 'ما بعد اللامنتمي',
@@ -177,6 +195,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.00,
                 'description'  => 'دراسة فلسفية ونقدية تستكمل أفكار كتاب اللامنتمي',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/19.png',
             ],
             [
                 'name'         => 'ما وراء الخير والشر',
@@ -185,6 +204,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.50,
                 'description'  => 'نقد فلسفي عميق للأخلاق التقليدية والفلسفة الحديثة',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/20.png',
             ],
             [
                 'name'         => 'مأساة كيرولانس',
@@ -193,6 +213,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.00,
                 'description'  => 'مسرحية تراجيدية سياسية تدور أحداثها في روما القديمة',
                 'category_id'  => $drama->id,
+                'image'        => 'books/21.png',
             ],
             [
                 'name'         => 'متشرداً في باريس ولندن',
@@ -201,6 +222,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.00,
                 'description'  => 'مذكرات أدبية توثق تجربة الفقر والتشرد في عاصمتين أوروبيتين',
                 'category_id'  => $novels->id,
+                'image'        => 'books/22.png',
             ],
             [
                 'name'         => 'مذكرات قبو',
@@ -209,6 +231,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.50,
                 'description'  => 'رواية فلسفية ونفسية تُعد من أوائل الأعمال الوجودية',
                 'category_id'  => $novels->id,
+                'image'        => 'books/23.png',
             ],
             [
                 'name'         => 'مزرعة الحيوان',
@@ -217,6 +240,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.50,
                 'description'  => 'رواية رمزية ساخرة تنتقد الأنظمة الشمولية والاستبداد',
                 'category_id'  => $novels->id,
+                'image'        => 'books/24.png',
             ],
             [
                 'name'         => 'مستوطنة العقاب',
@@ -225,6 +249,7 @@ class BookSeeder extends Seeder
                 'price'        => 11.50,
                 'description'  => 'قصة طويلة رمزية حول العدالة والعقاب والسلطة',
                 'category_id'  => $stories->id,
+                'image'        => 'books/25.png',
             ],
             [
                 'name'         => 'مكبث',
@@ -233,6 +258,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.00,
                 'description'  => 'مسرحية تراجيدية شهيرة حول الطموح المفرط والسلطة والذنب',
                 'category_id'  => $drama->id,
+                'image'        => 'books/26.png',
             ],
             [
                 'name'         => 'ملائكة وشياطين',
@@ -241,6 +267,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.50,
                 'description'  => 'رواية إثارة وغموض تجمع بين العلم والتاريخ والألغاز',
                 'category_id'  => $mystery->id,
+                'image'        => 'books/27.png',
             ],
             [
                 'name'         => 'مئة عام من العزلة',
@@ -249,6 +276,7 @@ class BookSeeder extends Seeder
                 'price'        => 20.00,
                 'description'  => 'رواية واقعية سحرية تروي تاريخ عائلة بوينديا عبر أجيال',
                 'category_id'  => $novels->id,
+                'image'        => 'books/28.png',
             ],
             [
                 'name'         => 'هاملت',
@@ -257,6 +285,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.50,
                 'description'  => 'مسرحية تراجيدية خالدة حول الانتقام والشك والوجود',
                 'category_id'  => $drama->id,
+                'image'        => 'books/29.png',
             ],
             [
                 'name'         => 'هدنة لالتقاط الأنفاس',
@@ -265,6 +294,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.00,
                 'description'  => 'رواية تتناول الحنين للماضي والقلق من الحرب الحديثة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/30.png',
             ],
             [
                 'name'         => 'هذا هو الإنسان',
@@ -273,6 +303,7 @@ class BookSeeder extends Seeder
                 'price'        => 15.00,
                 'description'  => 'سيرة ذاتية فكرية يستعرض فيها نيتشه فلسفته وأعماله',
                 'category_id'  => $philosophy->id,
+                'image'        => 'books/31.png',
             ],
             [
                 'name'         => 'هنري السادس',
@@ -281,6 +312,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.00,
                 'description'  => 'مسرحية تاريخية تتناول الصراعات السياسية في إنجلترا',
                 'category_id'  => $drama->id,
+                'image'        => 'books/32.png',
             ],
             [
                 'name'         => 'وبعد',
@@ -289,6 +321,7 @@ class BookSeeder extends Seeder
                 'price'        => 15.50,
                 'description'  => 'رواية مشوقة حول الحياة والموت والفرص الجديدة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/33.png',
             ],
             [
                 'name'         => 'يوليوس قيصر',
@@ -297,9 +330,10 @@ class BookSeeder extends Seeder
                 'price'        => 12.00,
                 'description'  => 'مسرحية تاريخية تراجيدية حول المؤامرة والولاء والسلطة',
                 'category_id'  => $drama->id,
+                'image'        => 'books/34.png',
             ],
 
-            // --- الصورة الثانية ---
+
             [
                 'name'         => 'الأبله (الجزء الأول)',
                 'author'       => 'فيودور دوستويفسكي',
@@ -307,6 +341,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.00,
                 'description'  => 'الجزء الأول من رواية كلاسيكية حول البراءة في مجتمع مضطرب',
                 'category_id'  => $novels->id,
+                'image'        => 'books/35.png',
             ],
             [
                 'name'         => 'الأبله (الجزء الثاني)',
@@ -315,6 +350,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.00,
                 'description'  => 'الجزء الثاني من رواية الأبله وصراعات الأمير ميشكين',
                 'category_id'  => $novels->id,
+                'image'        => 'books/36.png',
             ],
             [
                 'name'         => 'الأخوة كارامازوف (الجزء الأول)',
@@ -323,6 +359,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.00,
                 'description'  => 'الجزء الأول من الملحمة النفسية والفلسفية الشهيرة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/37.png',
             ],
             [
                 'name'         => 'الأخوة كارامازوف (الجزء الثاني)',
@@ -331,6 +368,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.00,
                 'description'  => 'الجزء الثاني من رواية الأخوة كارامازوف',
                 'category_id'  => $novels->id,
+                'image'        => 'books/38.png',
             ],
             [
                 'name'         => 'الأخوة كارامازوف (الجزء الثالث)',
@@ -339,6 +377,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.00,
                 'description'  => 'الجزء الثالث من رواية الأخوة كارامازوف',
                 'category_id'  => $novels->id,
+                'image'        => 'books/39.png',
             ],
             [
                 'name'         => 'الأخوة كارامازوف (الجزء الرابع)',
@@ -347,6 +386,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.00,
                 'description'  => 'الجزء الرابع والأخير من رواية الأخوة كارامازوف',
                 'category_id'  => $novels->id,
+                'image'        => 'books/40.png',
             ],
             [
                 'name'         => 'الأم الكبيرة وقصص أخرى',
@@ -355,6 +395,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.50,
                 'description'  => 'مجموعة قصصية بأسلوب الواقعية السحرية',
                 'category_id'  => $stories->id,
+                'image'        => 'books/41.png',
             ],
             [
                 'name'         => 'الإنسان المتمرد',
@@ -363,6 +404,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.50,
                 'description'  => 'دراسة فلسفية حول مفهوم التمرد والحرية في التاريخ',
                   'category_id'  => $philosophy->id,
+                  'image'        => 'books/42.png',
             ],
             [
                 'name'         => 'البصيرة',
@@ -371,6 +413,7 @@ class BookSeeder extends Seeder
                 'price'        => 16.50,
                 'description'  => 'رواية سياسية واجتماعية ساخرة حول الديمقراطية والسلطة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/43.png',
             ],
             [
                 'name'         => 'التحول',
@@ -379,6 +422,7 @@ class BookSeeder extends Seeder
                 'price'        => 11.00,
                 'description'  => 'رواية قصيرة شهيرة عن الاغتراب والتحول العبثي',
                 'category_id'  => $novels->id,
+                'image'        => 'books/44.png',
             ],
             [
                 'name'         => 'الجريمة والعقاب (الجزء الأول)',
@@ -387,6 +431,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.50,
                 'description'  => 'الجزء الأول من الرواية النفسية والفلسفية الشهيرة',
                 'category_id'  => $novels->id,
+                'image'        => 'books/45.png',
             ],
             [
                 'name'         => 'الجريمة والعقاب (الجزء الثاني)',
@@ -395,6 +440,7 @@ class BookSeeder extends Seeder
                 'price'        => 17.50,
                 'description'  => 'الجزء الثاني من رواية الجريمة والعقاب',
                 'category_id'  => $novels->id,
+                'image'        => 'books/46.png',
             ],
             [
                 'name'         => 'الجزيرة القرمزية',
@@ -403,6 +449,7 @@ class BookSeeder extends Seeder
                 'price'        => 12.50,
                 'description'  => 'مسرحية ساخرة تنتقد الرقابة والبيروقراطية الفنية',
                 'category_id'  => $drama->id,
+                'image'        => 'books/47.png',
             ],
             [
                 'name'         => 'الحب في زمن الكوليرا',
@@ -411,6 +458,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.50,
                 'description'  => 'رواية رومانسية كلاسيكية عن الحب والانتظار عبر عقود',
                 'category_id'  => $novels->id,
+                'image'        => 'books/48.png',
             ],
             [
                 'name'         => 'الحرب والسلام (الجزء الأول)',
@@ -419,6 +467,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.00,
                 'description'  => 'الجزء الأول من الملحمة التاريخية والاجتماعية الروسية',
                 'category_id'  => $novels->id,
+                'image'        => 'books/49.png',
             ],
             [
                 'name'         => 'الحرب والسلام (الجزء الثاني)',
@@ -427,6 +476,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.00,
                 'description'  => 'الجزء الثاني من رواية الحرب والسلام',
                 'category_id'  => $novels->id,
+                'image'        => 'books/50.png',
             ],
             [
                 'name'         => 'الحرب والسلام (الجزء الثالث)',
@@ -435,6 +485,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.00,
                 'description'  => 'الجزء الثالث من رواية الحرب والسلام',
                 'category_id'  => $novels->id,
+                'image'        => 'books/51.png',
             ],
             [
                 'name'         => 'الحرب والسلام (الجزء الرابع)',
@@ -443,6 +494,7 @@ class BookSeeder extends Seeder
                 'price'        => 18.00,
                 'description'  => 'الجزء الرابع والأخير من رواية الحرب والسلام',
                 'category_id'  => $novels->id,
+                'image'        => 'books/52.png',
             ],
             [
                 'name'         => 'الساحرة',
@@ -451,6 +503,7 @@ class BookSeeder extends Seeder
                 'price'        => 14.00,
                 'description'  => 'رواية بوليسية مشوقة مليئة بالألغاز والمفاجآت',
                  'category_id'  => $mystery->id,
+                 'image'        => 'books/53.png',
             ],
             [
                 'name'         => 'السقطة',
@@ -459,6 +512,7 @@ class BookSeeder extends Seeder
                 'price'        => 13.50,
                 'description'  => 'رواية فلسفية حول الشعور بالذنب والنفاق الإنساني',
                 'category_id'  => $novels->id,
+                'image'        => 'books/54.png',
             ],
             [
                 'name'         => 'الشقيقات الثلاث',
@@ -467,8 +521,9 @@ class BookSeeder extends Seeder
                 'price'        => 12.00,
                 'description'  => 'مسرحية كلاسيكية تتناول الطموح وخيبة الأمل في الحياة الروسية',
                 'category_id'  => $drama->id,
+                'image'        => 'books/55.png',
             ]
-            
+
                 ];
 
 
