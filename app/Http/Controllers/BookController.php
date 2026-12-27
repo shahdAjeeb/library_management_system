@@ -6,6 +6,8 @@ use App\Models\Book;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use Illuminate\Support\Facades\Storage;
+// BookController
+use Illuminate\Database\QueryException;
 
 class BookController extends Controller
 {
@@ -147,14 +149,19 @@ public function update(Request $request, Book $book)
 
     return response()->json(['message' => 'تم تعديل الكتاب', 'book' => $book->load('category')], 200);
 }
-// BookController
+
+
 public function destroy(Book $book)
 {
     if ($book->orders()->exists()) {
         return response()->json(['message' => 'لا يمكن حذف كتاب موجود ضمن طلبات'], 409);
     }
 
-    $book->delete();
+    try {
+        $book->delete();
+    } catch (QueryException $e) {
+        return response()->json(['message' => 'لا يمكن حذف الكتاب لارتباطه ببيانات أخرى'], 409);
+    }
 
     return response()->json(['message' => 'تم حذف الكتاب'], 200);
 }
