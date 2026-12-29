@@ -45,21 +45,6 @@ public function getByCategory(Request $request, $categoryId)
 
     public function store(Request $request)
     {
-        // $validated = $request->validate([
-        //     'name'         => 'required|string|max:255',
-        //     'author'       => 'required|string|max:255',
-        //     'freeQuantity' => 'required|integer|min:0',
-        //     'price'        => 'required|numeric|min:0',
-        //     'description'  => 'required|string',
-        //     'category_id'  => 'required|exists:categories,id',
-        // ]);
-
-        // $book = Book::create($validated);
-
-        // return response()->json([
-        //     'message' => 'تمت إضافة الكتاب بنجاح',
-        //     'book'    => $book->load('category')
-        // ], 201);
 
         $validated = $request->validate([
         'name'         => 'required|string|max:255',
