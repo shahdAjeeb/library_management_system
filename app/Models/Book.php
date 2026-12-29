@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Casts\Attribute;
 class Book extends Model
 {
     protected $fillable = [
@@ -15,6 +15,7 @@ class Book extends Model
         'category_id',
         'image'
     ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -39,5 +40,6 @@ class Book extends Model
    {
     return $this->image?asset('storage/'. $this->image):null;
    }
+
 
 }

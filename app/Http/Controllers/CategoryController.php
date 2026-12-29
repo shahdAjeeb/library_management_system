@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -57,7 +58,11 @@ public function destroy(Category $category)
         return response()->json(['message' => 'لا يمكن حذف تصنيف يحتوي على كتب'], 409);
     }
 
-    $category->delete();
+   try {
+        $category->delete();
+    } catch (QueryException $e) {
+        return response()->json(['message' => 'لا يمكن حذف التصنيف لارتباطه ببيانات أخرى'], 409);
+    }
 
     return response()->json(['message' => 'تم حذف التصنيف'], 200);
 }
