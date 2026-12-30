@@ -1,0 +1,198 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "userMethods",
+    "collectionId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+    "dateExported": "2026-12-29T14:54:48.213Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "05ba5fc1-e2f8-4672-a7a0-07c2aee804a5",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "showCategories",
+            "url": "http://127.0.0.1:8000/api/categories/",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-18T16:34:20.990Z",
+            "modified": "2026-12-18T16:34:20.991Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "7f665eb8-7c62-4ca8-ad3f-73dc8ca7c95a",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "getBookByCategories",
+            "url": "http://127.0.0.1:8000/api/categories/1/books",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-12-18T16:34:52.255Z",
+            "modified": "2026-12-18T16:34:52.255Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "d945cc00-f03b-4432-8536-ec3d1af51ddd",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "showBook",
+            "url": "http://127.0.0.1:8000/api/books",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-18T16:35:11.398Z",
+            "modified": "2026-12-18T16:35:11.398Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "1|nEFQs6gR0Ey7ZDLXBqJInL16M7agdw30P3b0oDcF2e447af6"
+            }
+        },
+        {
+            "_id": "43ad609f-fb23-4508-81c4-cbde1c9e0c1f",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "searchForCategory",
+            "url": "http://127.0.0.1:8000/api/categories/search",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-18T16:36:07.611Z",
+            "modified": "2026-12-18T16:36:07.611Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\":\"adventure\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "1|nEFQs6gR0Ey7ZDLXBqJInL16M7agdw30P3b0oDcF2e447af6"
+            }
+        },
+        {
+            "_id": "710bb56b-fcd8-4378-9d8e-431d643cec57",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "searchForBook",
+            "url": "http://127.0.0.1:8000/api/books/search",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-18T16:38:00.881Z",
+            "modified": "2026-12-18T16:38:00.881Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"name\":\"فرانز كافكا\"}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "9|tv7Druv938V4D80W5vtYi6pkJitodUZkufWDroyyc5c42615"
+            }
+        },
+        {
+            "_id": "66d82f08-ce04-443a-bcdb-b007cad3b2fc",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "showBookById",
+            "url": "http://127.0.0.1:8000/api/books/2",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-18T16:39:20.451Z",
+            "modified": "2026-12-18T16:39:20.452Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "9|tv7Druv938V4D80W5vtYi6pkJitodUZkufWDroyyc5c42615"
+            }
+        },
+        {
+            "_id": "cfc0d3b0-522d-44bf-8ba2-6bc14f8295ab",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "store order",
+            "url": "http://127.0.0.1:8000/api/orders",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-18T16:40:51.798Z",
+            "modified": "2026-12-18T16:40:51.798Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    " \"address\":\"دمشق - المزة\" ,\r",
+                    " \"payment_method\": \"card\",\r",
+                    " \"card_number\": \"4111111111111111\",\r",
+                    " \"cvv\": \"123\",\r",
+                    " \"expiry_date\": \"12/28\",\r",
+                    " \"books\": [\r",
+                    " { \"book_id\": 1, \"return_date\": \"2027-01-20\" },\r",
+                    " { \"book_id\": 2, \"return_date\": \"2027-01-25\" }\r",
+                    " ]\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "9|tv7Druv938V4D80W5vtYi6pkJitodUZkufWDroyyc5c42615"
+            }
+        },
+        {
+            "_id": "52b03b60-4700-459c-a92b-e43baad78e2c",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "myOrder",
+            "url": "http://127.0.0.1:8000/api/my-orders",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-18T16:41:14.759Z",
+            "modified": "2026-12-18T16:41:14.759Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "9|tv7Druv938V4D80W5vtYi6pkJitodUZkufWDroyyc5c42615"
+            }
+        },
+        {
+            "_id": "f3f5496e-96f7-4159-b4e2-388811541e72",
+            "colId": "ae9b1d75-e4ff-48a0-9664-9f49b32064f5",
+            "containerId": "",
+            "name": "GetUser",
+            "url": "http://127.0.0.1:8000/api/GetUser",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2026-12-26T14:11:51.880Z",
+            "modified": "2026-12-26T14:11:51.880Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "2|RR7BOsLfXdk4AzxjxbKiFwfy0L1pPubJCJrZoE1y6cd1dd0f"
+            }
+        }
+    ],
+    "ref": "hno7_skfsEt_N1QDEkKES_vkgnNDkNZ10F-6TNLOkpemwtgjGZS-DS9NCvxksm-KDxziyAQp2bJHu7VXoQ8x0Q"
+}

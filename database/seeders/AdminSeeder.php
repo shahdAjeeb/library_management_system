@@ -11,7 +11,7 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@library.com'],
+            ['email' => 'admin@library.com+'],
             [
                 'name' => 'صاحب المكتبة',
                 'phone' => '0999999999',

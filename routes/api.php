@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BookController;
@@ -13,7 +14,7 @@ use Illuminate\Foundation\Auth\User;
 Route::post('/register',[UserController::class,'register']);
 Route::post('/login',[UserController::class,'login']);
 Route::post('/logout',[UserController::class,'logout'])->middleware('auth:sanctum');
-Route::post('/verify-otp',[UserController::class,'verifyOtp']);
+Route::post('/verify-otp',[UserController::class,'verifyOtp'])->middleware('throttle:5,1');
 Route::post('/forgot-password', [UserController::class, 'forgotPassword'])->middleware('throttle:5,1');
 Route::post('/reset-password',  [UserController::class, 'resetPassword'])->middleware('throttle:5,1');
 
@@ -21,6 +22,8 @@ Route::post('/reset-password',  [UserController::class, 'resetPassword'])->middl
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/categories', [CategoryController::class, 'store']);
+    Route::put('/categories/{category}', [CategoryController::class, 'update']);
+
     Route::post('/books', [BookController::class, 'store']);
      Route::put('/books/{book}', [BookController::class, 'update']);
 
@@ -32,6 +35,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::delete('/books/{book}', [BookController::class, 'destroy']);
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
     Route::get('/GetUsers',[UserController::class,'GetUsers']);
+
+    Route::get('/stats', [DashboardController::class, 'stats']);
 
 
 });

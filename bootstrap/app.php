@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
+        $middleware->api(append: [\App\Http\Middleware\SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
@@ -26,7 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // 404: عنصر غير موجود
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
-                return response()->json(['message' => 'العنصر المطلوب غير موجود'], 404);
+                return response()->json(['message' => __('messages.not_found')], 404);
             }
         });
     })->create();

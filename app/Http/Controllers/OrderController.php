@@ -18,28 +18,27 @@ class OrderController extends Controller
             'address'        => 'required|string|max:255',
             'payment_method' => 'required|in:cash,card',
 
-            // حقول البطاقة: للتحقق فقط، ما منخزنها
             'card_number'    => 'required_if:payment_method,card|nullable|digits:16',
             'cvv'            => 'required_if:payment_method,card|nullable|digits:3',
             'expiry_date'    => ['required_if:payment_method,card', 'nullable', 'regex:/^(0[1-9]|1[0-2])\/\d{2}$/'],
 
-            'books'                => 'required|array|min:1',
-            'books.*.book_id'      => 'required|integer|exists:books,id|distinct',
-            'books.*.quantity'     => 'sometimes|integer|min:1',
-            'books.*.return_date'  => 'required|date|after:today',
+            'books'               => 'required|array|min:1',
+            'books.*.book_id'     => 'required|integer|exists:books,id|distinct',
+            'books.*.quantity'    => 'sometimes|integer|min:1',
+            'books.*.return_date' => 'required|date|after:today',
         ]);
 
-        // التحقق من تاريخ انتهاء البطاقة
         if ($request->payment_method === 'card') {
             [$month, $year] = explode('/', $request->expiry_date);
             $expires = Carbon::createFromDate(2000 + (int) $year, (int) $month, 1)->endOfMonth();
 
             if ($expires->isPast()) {
-                return response()->json(['message' => 'البطاقة منتهية الصلاحية'], 422);
+                return response()->json(['message' => __('messages.card_expired')], 422);
             }
         }
+
         $order = DB::transaction(function () use ($request) {
-            // ترتيب حسب book_id حتى ما يصير deadlock
+
             $items = collect($request->books)->sortBy('book_id');
 
             foreach ($items as $item) {
@@ -48,7 +47,10 @@ class OrderController extends Controller
 
                 if ($book->freeQuantity - $book->reservedQuantity < $qty) {
                     throw ValidationException::withMessages([
-                        'books' => "الكمية المطلوبة من '{$book->name}' غير متوفرة (المتاح: " . ($book->freeQuantity - $book->reservedQuantity) . ")",
+                        'books' => __('messages.qty_unavailable', [
+                            'name'      => $book->name,
+                            'available' => $book->freeQuantity - $book->reservedQuantity,
+                        ]),
                     ]);
                 }
 
@@ -73,20 +75,23 @@ class OrderController extends Controller
         });
 
         return response()->json([
-            'message' => 'تم إنشاء الطلب بنجاح',
+            'message' => __('messages.order_created'),
             'order'   => $order->load('books'),
         ], 201);
     }
 
-    // طلباتي (المستخدم)
+    // طلبات المستخدم (اختياري ?status=returned)
     public function myOrders(Request $request)
     {
-        $orders = $request->user()->orders()->with('books')->latest()->get();
+        $orders = $request->user()->orders()->with('books')
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s))
+            ->latest()
+            ->get();
 
         return response()->json(['orders' => $orders], 200);
     }
 
-    // كل الطلبات (صاحب المكتبة)
+    // كل الطلبات (أدمن)
     public function index()
     {
         $orders = Order::with(['user', 'books'])->latest()->get();
@@ -94,27 +99,29 @@ class OrderController extends Controller
         return response()->json(['orders' => $orders], 200);
     }
 
-    // تغيير حالة الطلب + خصم الكميات (صاحب المكتبة)
+    // تغيير الحالة (أدمن): preparing -> sent -> received
+    // الانتقال إلى returned يتم فقط عبر returnBook
     public function updateStatus(Request $request, Order $order)
     {
         $request->validate([
             'status' => 'required|in:preparing,sent,received',
         ]);
 
-        // منع الرجوع للخلف أو تكرار نفس الحالة
-        $flow = ['preparing' => 1, 'sent' => 2, 'received' => 3];
+        $flow = ['preparing' => 1, 'sent' => 2, 'received' => 3, 'returned' => 4];
 
-        if ($flow[$request->status] !== $flow[$order->status] + 1) {
-            return response()->json([
-                'message' => 'الانتقال غير مسموح، الحالة التالية المسموحة فقط',
-            ], 422);
-        }
+        $order = DB::transaction(function () use ($request, $order, $flow) {
 
+            // قفل الطلب: يمنع الخصم مرتين لو انضغطت "sent" مرتين بنفس اللحظة
+            $locked = Order::lockForUpdate()->find($order->id);
 
-        DB::transaction(function () use ($request, $order) {
-            // الخصم مرة وحدة: عند الانتقال لـ "sent"
+            if ($flow[$request->status] !== $flow[$locked->status] + 1) {
+                throw ValidationException::withMessages([
+                    'status' => __('messages.invalid_transition'),
+                ]);
+            }
+
             if ($request->status === 'sent') {
-                foreach ($order->books as $book) {
+                foreach ($locked->books as $book) {
                     $quantity = $book->pivot->quantity;
                     $fresh    = Book::lockForUpdate()->find($book->id);
 
@@ -123,64 +130,71 @@ class OrderController extends Controller
                 }
             }
 
-            $order->update(['status' => $request->status]);
+            $locked->update(['status' => $request->status]);
+
+            return $locked;
         });
 
         return response()->json([
-            'message' => 'تم تحديث الحالة',
+            'message' => __('messages.status_updated'),
             'order'   => $order->fresh('books'),
         ], 200);
     }
 
-    // تغيير حالة الدفع (صاحب المكتبة)
     public function updatePaymentStatus(Request $request, Order $order)
     {
         $request->validate(['payment_status' => 'required|in:unpaid,paid']);
 
         $order->update(['payment_status' => $request->payment_status]);
 
-        return response()->json(['message' => 'تم تحديث حالة الدفع', 'order' => $order], 200);
-    }
-
-    // تسجيل إرجاع كتاب من طلبية (صاحب المكتبة)
-    public function returnBook(Order $order, Book $book)
-    {
-        if ($order->status !== 'received') {
-            return response()->json([
-                'message' => 'لا يمكن إرجاع كتاب من طلبية لم يتم استلامها بعد',
-            ], 422);
-        }
-
-        $pivot = $order->books()->where('book_id', $book->id)->first()?->pivot;
-
-        if (!$pivot) {
-            return response()->json(['message' => 'الكتاب غير موجود ضمن هذه الطلبية'], 404);
-        }
-
-        if ($pivot->returned_at !== null) {
-            return response()->json(['message' => 'تم إرجاع هذا الكتاب مسبقاً'], 422);
-        }
-
-        DB::transaction(function () use ($order, $book, $pivot) {
-            $fresh = Book::lockForUpdate()->find($book->id);
-            $fresh->increment('freeQuantity', $pivot->quantity);
-
-            $order->books()->updateExistingPivot($book->id, [
-                'returned_at' => now(),
-            ]);
-        });
-
         return response()->json([
-            'message' => 'تم تسجيل إرجاع الكتاب وتحديث الكمية بنجاح',
+            'message' => __('messages.payment_updated'),
+            'order'   => $order,
         ], 200);
     }
 
-}
-// ملاحظات لتتجنبوا الأخطاء
-// رقم البطاقة ابعتوه كنص ("4111...") مو رقم، حتى ما يضيع أي صفر بالبداية.
-// ما تعملوا Order::create($request->all()) أبداً، لأنه بيمرر بيانات البطاقة، وإحنا بنبني المصفوفة يدوياً.
-// ما تسجلوا الـ request بالـ log.
-// لما بتعملوا الواجهة، حدا بيبعت حقول البطاقة بس لما يختار card.
-// ما حطيت أرقام بطاقة حقيقية بالأمثلة، 4111111111111111 رقم اختباري معروف.
+    // إرجاع كتاب (أدمن)
+    public function returnBook(Order $order, Book $book)
+    {
+        if ($order->status !== 'received') {
+            return response()->json(['message' => __('messages.order_not_received')], 422);
+        }
 
-// جربوا وابعتولي النتيجة أو أي خطأ بيطلع، وبعدها منكمل بالإشعارات أو التقارير.
+        if (!$order->books()->wherePivot('book_id', $book->id)->exists()) {
+            return response()->json(['message' => __('messages.book_not_in_order')], 404);
+        }
+
+        DB::transaction(function () use ($order, $book) {
+            $row = DB::table('book_order')
+                ->where('order_id', $order->id)
+                ->where('book_id', $book->id)
+                ->lockForUpdate()
+                ->first();
+
+            if ($row->returned_at !== null) {
+                throw ValidationException::withMessages([
+                    'book' => __('messages.book_already_returned'),
+                ]);
+            }
+
+            Book::lockForUpdate()->find($book->id)->increment('freeQuantity', $row->quantity);
+
+            DB::table('book_order')->where('id', $row->id)
+                ->update(['returned_at' => now(), 'updated_at' => now()]);
+
+            $remaining = DB::table('book_order')
+                ->where('order_id', $order->id)
+                ->whereNull('returned_at')
+                ->count();
+
+            if ($remaining === 0) {
+                $order->update(['status' => 'returned']);
+            }
+        });
+
+        return response()->json([
+            'message'      => __('messages.book_returned'),
+            'order_status' => $order->fresh()->status,
+        ], 200);
+    }
+}

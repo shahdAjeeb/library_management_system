@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            $table->string('author');
-            $table->string('name');
+          $table->string('name_ar')->nullable();
+$table->string('name_en')->nullable();
+$table->string('author_ar')->nullable();
+$table->string('author_en')->nullable();
+$table->text('description_ar')->nullable();
+$table->text('description_en')->nullable();
             $table->unsignedInteger('reservedQuantity')->default(0);
             $table->unsignedInteger('freeQuantity');
             $table->decimal('price', 10, 2);
-            $table->text('description');
             $table->foreignId('category_id')->constrained('categories')->restrictOnDelete();
             $table->string('image')->nullable();
             $table->timestamps();

@@ -1,0 +1,237 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "AdminMethods",
+    "collectionId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+    "dateExported": "2026-12-29T14:54:39.544Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "36b74656-74f4-4bed-a07c-f5118180d0d9",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "storeCategories",
+            "url": "http://127.0.0.1:8000/api/categories/",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-18T16:00:48.196Z",
+            "modified": "2026-12-18T16:00:48.196Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "name",
+                    "value": "adventure",
+                    "isDisabled": true,
+                    "isPath": false
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"name\":\"adventure\"}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "704d04d7-0f8c-4755-9e15-9a6d84904f51",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "storeBooks",
+            "url": "http://127.0.0.1:8000/api/books",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-18T16:01:07.895Z",
+            "modified": "2026-12-18T16:01:07.895Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    " \"name\": \"الأيام\",\r",
+                    " \r",
+                    " \"author\":\"طه حسين\"\r",
+                    " ,\r",
+                    " \"freeQuantity\": 5,\r",
+                    " \"price\": 15000,\r",
+                    " \r",
+                    "\"description\": \"سيرة ذاتية\" ,\r",
+                    " \"category_id\": 1\r",
+                    "}\r",
+                    ""
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "c206ec26-7c49-4d89-a1b8-9eb086a22189",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "UpdateBook",
+            "url": "http://127.0.0.1:8000/api/books/56",
+            "method": "PUT",
+            "sortNum": 30000,
+            "created": "2026-12-18T16:02:02.010Z",
+            "modified": "2026-12-18T16:02:02.010Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "    {",
+                    "    \"author\": \"طه الحسين\",",
+                    "    \"name\": \"الأيام\",",
+                    "   ",
+                    "    \"description\": \"سيرة ذاتية لحياته\"}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "7de121a9-4aeb-4693-ac02-fa3115626ce2",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "ShowOrder",
+            "url": "http://127.0.0.1:8000/api/orders",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-18T16:02:31.379Z",
+            "modified": "2026-12-18T16:02:31.379Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|2MS0c6YGjs9UaR6TgMaAi6wbEeRM4aBcHL5mRVEy2def71d5"
+            }
+        },
+        {
+            "_id": "43536521-6123-4ae8-87c0-0ed5a6d3e160",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "update order status",
+            "url": "",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-18T16:05:50.172Z",
+            "modified": "2026-12-18T16:05:50.172Z",
+            "headers": []
+        },
+        {
+            "_id": "15ad46b6-c248-4ecc-b0ea-2a360d4f2615",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "update payement status",
+            "url": "",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-12-18T16:06:29.001Z",
+            "modified": "2026-12-18T16:06:29.001Z",
+            "headers": []
+        },
+        {
+            "_id": "93c513de-4907-4a6e-a944-eea66d32f933",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "returnBook",
+            "url": "",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-18T16:31:49.088Z",
+            "modified": "2026-12-18T16:31:49.089Z",
+            "headers": []
+        },
+        {
+            "_id": "8c7389bb-1796-4d76-b1d0-a2af50965a8a",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "delete book",
+            "url": "http://127.0.0.1:8000/api/books/25",
+            "method": "DELETE",
+            "sortNum": 100000,
+            "created": "2026-12-19T13:10:57.978Z",
+            "modified": "2026-12-19T13:10:57.978Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|c9tjRZXKUYNcRYxHnAUoNWcz3Lr8XOJc3dk86MoI80cef50b"
+            }
+        },
+        {
+            "_id": "08723169-96d7-4e9b-8ec0-a5b341afbd1b",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "delete Categories",
+            "url": "http://127.0.0.1:8000/api/categories/7",
+            "method": "DELETE",
+            "sortNum": 110000,
+            "created": "2026-12-19T13:21:27.298Z",
+            "modified": "2026-12-19T13:21:27.298Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "5|c9tjRZXKUYNcRYxHnAUoNWcz3Lr8XOJc3dk86MoI80cef50b"
+            }
+        },
+        {
+            "_id": "926e35e3-8e4a-4ba4-8fec-5cfbbfb449d2",
+            "colId": "c4e40be4-efbb-49b3-8ba9-64cfc7b5dd10",
+            "containerId": "",
+            "name": "GetUsers",
+            "url": "http://127.0.0.1:8000/api/GetUsers",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2026-12-26T14:29:10.386Z",
+            "modified": "2026-12-26T14:29:10.386Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "4|GJDrA7xX2Tu6dADL0h6DO1I4f7FEx7aXXHd8aDYMb2b131ef"
+            }
+        }
+    ],
+    "ref": "NgYptm9mkAwrWebS7TZVYT362J50iJ9xMVULYAnNLjDvf3-1EmafXp-hgogBzYc8mKzbco-JVFAb82_UExHylw"
+}

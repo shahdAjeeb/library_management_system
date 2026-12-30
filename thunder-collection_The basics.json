@@ -1,0 +1,253 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "The basics",
+    "collectionId": "db27685e-ed56-4d55-be36-ca219d298de0",
+    "dateExported": "2026-12-29T14:54:29.015Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "85e5fd9f-f0d0-4608-8462-96087bb5ffab",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "Register",
+            "url": "http://127.0.0.1:8000/api/register",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-18T15:55:20.332Z",
+            "modified": "2026-12-18T15:55:20.332Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "name",
+                    "value": "shahd",
+                    "isDisabled": true,
+                    "isPath": false
+                },
+                {
+                    "name": "email",
+                    "value": "aldd23002@gmail.com",
+                    "isDisabled": true,
+                    "isPath": false
+                },
+                {
+                    "name": "password",
+                    "value": "123456789",
+                    "isDisabled": true,
+                    "isPath": false
+                },
+                {
+                    "name": "password_confirmation",
+                    "value": "123456789",
+                    "isDisabled": true,
+                    "isPath": false
+                },
+                {
+                    "name": "phone",
+                    "value": "0983887663",
+                    "isDisabled": true,
+                    "isPath": false
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"shahd\",",
+                    "  \"email\": \"aldd23002@gmail.com\",",
+                    "  \"password\": \"123456789\",",
+                    "  \"password_confirmation\": \"123456789\",",
+                    "  \"phone\": \"0983887663\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "945ef5cc-47a5-446b-8d4f-1fff0b1ccf40",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "Login",
+            "url": "http://127.0.0.1:8000/api/login",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-18T15:55:50.371Z",
+            "modified": "2026-12-18T15:55:50.371Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "password",
+                    "value": "admin1234",
+                    "isDisabled": true,
+                    "isPath": false
+                },
+                {
+                    "name": "phone",
+                    "value": "0999999999",
+                    "isDisabled": true,
+                    "isPath": false
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"password\":\"admin1234\",",
+                    "\"phone\":\"0999999999\"",
+                    "",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "7f25d9ee-35e0-43aa-8923-288b140de5b8",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "logout",
+            "url": "http://127.0.0.1:8000/api/logout",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-18T15:56:03.646Z",
+            "modified": "2026-12-18T15:56:03.646Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                },
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "7|9KZCnV0o2etHMoF1vKhMpHoVJOw5TdjFtBV5U5GMec841cb5"
+            }
+        },
+        {
+            "_id": "aae6594f-3681-4df3-85ff-8ad9f21451b1",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "vertifyOtp",
+            "url": "http://127.0.0.1:8000/api/verify-otp?email=aldd23002@gmail.com&otp=808606",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-18T15:56:18.233Z",
+            "modified": "2026-12-18T15:56:18.233Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "email",
+                    "value": "aldd23002@gmail.com",
+                    "isPath": false
+                },
+                {
+                    "name": "otp",
+                    "value": "808606",
+                    "isPath": false
+                }
+            ]
+        },
+        {
+            "_id": "fabf8119-518d-4625-ac39-f043ea3e1a08",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "forgot password",
+            "url": "http://127.0.0.1:8000/api/forgot-password",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-19T12:54:29.591Z",
+            "modified": "2026-12-19T12:54:29.591Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"aldd23002@gmail.com\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "50e21bf4-380b-427b-aa00-6eae5522dd6f",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "Reset Password",
+            "url": "http://127.0.0.1:8000/api/reset-password",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-19T12:58:03.111Z",
+            "modified": "2026-12-19T12:58:03.111Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"email\": \"aldd23002@gmail.com\",\r",
+                    "  \"otp\": \"709967\",\r",
+                    "  \"password\": \"newpass123\",\r",
+                    "  \"password_confirmation\": \"newpass123\"\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "3f4b47e5-2404-4c6b-bc35-08c15f0c15d0",
+            "colId": "db27685e-ed56-4d55-be36-ca219d298de0",
+            "containerId": "",
+            "name": "login user",
+            "url": "http://127.0.0.1:8000/api/login",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-22T12:37:11.380Z",
+            "modified": "2026-12-22T12:37:11.380Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"phone\": \"0983887663\",",
+                    "  \"password\": \"123456789\"",
+                    "}"
+                ],
+                "form": []
+            }
+        }
+    ],
+    "ref": "WZgTbwjAq1_3n-wTFwZstn6U-HcfO2uoCVdP-lMhMWr4D7QT8fcH5dyd0eaQ3PHuchL5h7LOwPURLtmJrc4CPQ"
+}
