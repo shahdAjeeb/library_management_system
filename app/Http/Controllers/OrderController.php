@@ -80,16 +80,46 @@ class OrderController extends Controller
         ], 201);
     }
 
-    // طلبات المستخدم (اختياري ?status=returned)
+
+    // كل طلبات المستخدم الحالية (قيد التحضير، مرسل، مستلم فقط)
     public function myOrders(Request $request)
     {
         $orders = $request->user()->orders()->with('books')
-            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s))
+            ->where('status', '!=', 'returned')
             ->latest()
             ->get();
 
         return response()->json(['orders' => $orders], 200);
     }
+
+
+        // الكتب المرجعة بشكل فردي للمستخدم
+    public function returnedBooks(Request $request)
+    {
+        $orders = $request->user()->orders()
+            ->with(['books' => fn ($q) => $q->wherePivotNotNull('returned_at')])
+            ->whereHas('books', fn ($q) => $q->whereNotNull('book_order.returned_at'))
+            ->latest()
+            ->get();
+
+        $returnedBooks = $orders->flatMap(function ($order) {
+            return $order->books->map(function ($book) use ($order) {
+                return [
+                    'order_id'    => $order->id,
+                    'book_id'     => $book->id,
+                    'name'        => $book->name,
+                    'author'      => $book->author,
+                    'image_url'   => $book->image_url,
+                    'quantity'    => $book->pivot->quantity,
+                    'return_date' => $book->pivot->return_date,
+                    'returned_at' => $book->pivot->returned_at,
+                ];
+            });
+        })->values();
+
+        return response()->json(['returned_books' => $returnedBooks], 200);
+    }
+
 
     // كل الطلبات (أدمن)
     public function index()
@@ -99,15 +129,16 @@ class OrderController extends Controller
         return response()->json(['orders' => $orders], 200);
     }
 
-    // تغيير الحالة (أدمن): preparing -> sent -> received
+
+    // تغيير الحالة (أدمن): preparing -> shipped -> received
     // الانتقال إلى returned يتم فقط عبر returnBook
     public function updateStatus(Request $request, Order $order)
     {
         $request->validate([
-            'status' => 'required|in:preparing,sent,received',
+            'status' => 'required|in:preparing,shipped,received',
         ]);
 
-        $flow = ['preparing' => 1, 'sent' => 2, 'received' => 3, 'returned' => 4];
+        $flow = ['preparing' => 1, 'shipped' => 2, 'received' => 3, 'returned' => 4];
 
         $order = DB::transaction(function () use ($request, $order, $flow) {
 
@@ -120,7 +151,7 @@ class OrderController extends Controller
                 ]);
             }
 
-            if ($request->status === 'sent') {
+            if ($request->status === 'shipped') {
                 foreach ($locked->books as $book) {
                     $quantity = $book->pivot->quantity;
                     $fresh    = Book::lockForUpdate()->find($book->id);

@@ -17,7 +17,7 @@ return new class extends Migration
     $table->string('address');
     $table->enum('payment_method', ['cash', 'card']);
     $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
-    $table->enum('status', ['preparing', 'sent', 'received', 'returned'])->default('preparing');
+    $table->enum('status', ['preparing', 'shipped', 'received', 'returned'])->default('preparing');
     $table->timestamps();
 });
     }

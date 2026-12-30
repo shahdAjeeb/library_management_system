@@ -62,4 +62,10 @@ class User extends Authenticatable
     }
 
 
+    public function favorites()
+    {
+        return $this->belongsToMany(Book::class, 'favorites')->withTimestamps();
+    }
+
+
 }

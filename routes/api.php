@@ -9,7 +9,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Foundation\Auth\User;
-
+use App\Http\Controllers\FavoriteController;
 
 Route::post('/register',[UserController::class,'register']);
 Route::post('/login',[UserController::class,'login']);
@@ -25,7 +25,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::put('/categories/{category}', [CategoryController::class, 'update']);
 
     Route::post('/books', [BookController::class, 'store']);
-     Route::put('/books/{book}', [BookController::class, 'update']);
+    Route::put('/books/{book}', [BookController::class, 'update']);
 
     Route::get('/orders', [OrderController::class, 'index']);
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
@@ -37,6 +37,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/GetUsers',[UserController::class,'GetUsers']);
 
     Route::get('/stats', [DashboardController::class, 'stats']);
+    Route::get('/reports', [DashboardController::class, 'reports']);
 
 
 });
@@ -51,9 +52,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/books/{id}', [BookController::class, 'show']);
 
-      Route::post('/orders', [OrderController::class, 'store']);
+    Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/my-orders', [OrderController::class, 'myOrders']);
+    Route::get('/my-returned-books', [OrderController::class, 'returnedBooks']);
     Route::get('/GetUser',[UserController::class,'GetUser']);
+
+    Route::get('/favorites', [FavoriteController::class, 'index']);
+    Route::post('/favorites/{book}', [FavoriteController::class, 'toggle']);
 
 });
 
