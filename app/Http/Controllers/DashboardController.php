@@ -83,6 +83,7 @@ class DashboardController extends Controller
             ->join('orders', 'book_order.order_id', '=', 'orders.id')
             ->join('books', 'book_order.book_id', '=', 'books.id')
             ->whereBetween('orders.created_at', [$from, $to])
+             ->whereIn('orders.status', ['shipped', 'received', 'returned'])
             ->select(
                 'books.id as book_id',
                 "{$nameColumn} as name",
