@@ -19,8 +19,8 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name_ar' => 'required_without:name_en|nullable|string|max:255|unique:categories,name_ar',
-            'name_en' => 'required_without:name_ar|nullable|string|max:255|unique:categories,name_en',
+            'name_ar' => 'required|string|max:255|unique:categories,name_ar',
+            'name_en' => 'required|string|max:255|unique:categories,name_en',
         ]);
 
         $category = Category::create($validated);
@@ -34,8 +34,8 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'name_ar' => 'sometimes|nullable|string|max:255|unique:categories,name_ar,' . $category->id,
-            'name_en' => 'sometimes|nullable|string|max:255|unique:categories,name_en,' . $category->id,
+            'name_ar' => 'sometimes|required|string|max:255|unique:categories,name_ar,' . $category->id,
+            'name_en' => 'sometimes|required|string|max:255|unique:categories,name_en,' . $category->id,
         ]);
 
         $category->update($validated);

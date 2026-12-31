@@ -41,10 +41,10 @@ class BookController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name_ar'        => 'required_without:name_en|nullable|string|max:255',
-            'name_en'        => 'required_without:name_ar|nullable|string|max:255',
-            'author_ar'      => 'required_without:author_en|nullable|string|max:255',
-            'author_en'      => 'required_without:author_ar|nullable|string|max:255',
+            'name_ar'        => 'required|string|max:255',
+            'name_en'        => 'required|string|max:255',
+            'author_ar'      => 'required|string|max:255',
+            'author_en'      => 'required|string|max:255',
             'description_ar' => 'nullable|string',
             'description_en' => 'nullable|string',
             'freeQuantity'   => 'required|integer|min:0',
@@ -102,10 +102,10 @@ class BookController extends Controller
     public function update(Request $request, Book $book)
     {
         $validated = $request->validate([
-            'name_ar'        => 'sometimes|nullable|string|max:255',
-            'name_en'        => 'sometimes|nullable|string|max:255',
-            'author_ar'      => 'sometimes|nullable|string|max:255',
-            'author_en'      => 'sometimes|nullable|string|max:255',
+            'name_ar'        => 'sometimes|required|string|max:255',
+            'name_en'        => 'sometimes|required|string|max:255',
+            'author_ar'      => 'sometimes|required|string|max:255',
+            'author_en'      => 'sometimes|required|string|max:255',
             'description_ar' => 'sometimes|nullable|string',
             'description_en' => 'sometimes|nullable|string',
             'freeQuantity'   => 'sometimes|integer|min:0',
